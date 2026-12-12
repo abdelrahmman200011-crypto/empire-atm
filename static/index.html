@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMPIRE ATM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top Bar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">E</div>
+      <div>
+        <div class="brand-name">EMPIRE BANK</div>
+        <div class="brand-sub" data-i18n="brand_sub"></div>
+      </div>
+    </div>
+    <div class="lang-switch" role="group">
+      <button data-lang="ar">العربية</button>
+      <button data-lang="en">English</button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- ===== Wallet ===== -->
+    <aside class="wallet">
+      <div class="wallet-head">
+        <h2 data-i18n="wallet_title"></h2>
+        <p data-i18n="wallet_hint"></p>
+      </div>
+      <div id="cards" class="cards"></div>
+      <button id="newCardBtn" class="btn btn-gold" data-i18n="new_card"></button>
+    </aside>
+
+    <!-- ===== ATM Machine ===== -->
+    <section class="atm" dir="ltr">
+      <div class="atm-top">
+        <div class="atm-sign">
+          <span class="sign-logo">E</span>
+          <span class="sign-text">EMPIRE <b>ATM</b></span>
+          <span class="sign-24">24/7</span>
+        </div>
+      </div>
+
+      <div class="atm-body">
+        <div class="atm-hood">
+          <div class="camera"><span></span></div>
+          <div class="hood-light"></div>
+        </div>
+
+        <!-- Screen + soft keys -->
+        <div class="screen-row">
+          <div class="softkeys" id="softL">
+            <button class="sk" data-k="L0"></button>
+            <button class="sk" data-k="L1"></button>
+            <button class="sk" data-k="L2"></button>
+            <button class="sk" data-k="L3"></button>
+          </div>
+
+          <div class="screen-frame">
+            <div class="screen" id="screen">
+              <div class="scr-bar">
+                <span class="scr-bank">EMPIRE BANK</span>
+                <span class="scr-clock" id="clock"></span>
+              </div>
+              <div class="scr-content" id="scrContent"></div>
+              <div class="scr-labels" id="scrLabels"></div>
+              <div class="scr-glare"></div>
+            </div>
+          </div>
+
+          <div class="softkeys" id="softR">
+            <button class="sk" data-k="R0"></button>
+            <button class="sk" data-k="R1"></button>
+            <button class="sk" data-k="R2"></button>
+            <button class="sk" data-k="R3"></button>
+          </div>
+        </div>
+
+        <!-- Console: keypad + ports -->
+        <div class="console">
+          <div class="keypad-wrap">
+            <div class="keypad-shield"></div>
+            <div class="keypad" id="keypad">
+              <button class="key" data-key="1">1</button>
+              <button class="key" data-key="2">2</button>
+              <button class="key" data-key="3">3</button>
+              <button class="key fn cancel" data-key="cancel"><span>CANCEL</span><small data-i18n="k_cancel"></small></button>
+              <button class="key" data-key="4">4</button>
+              <button class="key" data-key="5">5</button>
+              <button class="key" data-key="6">6</button>
+              <button class="key fn clear" data-key="clear"><span>CLEAR</span><small data-i18n="k_clear"></small></button>
+              <button class="key" data-key="7">7</button>
+              <button class="key" data-key="8">8</button>
+              <button class="key" data-key="9">9</button>
+              <button class="key fn enter" data-key="enter"><span>ENTER</span><small data-i18n="k_enter"></small></button>
+              <button class="key blank" data-key="00">00</button>
+              <button class="key" data-key="0">0</button>
+              <button class="key blank" data-key="back">⌫</button>
+              <button class="key fn blank2" data-key="help"><span>HELP</span><small data-i18n="k_help"></small></button>
+            </div>
+          </div>
+
+          <div class="ports">
+            <div class="port" id="cardPort">
+              <div class="port-label"><span class="led" id="cardLed"></span>CARD <small data-i18n="p_card"></small></div>
+              <div class="card-reader">
+                <div class="reader-arrow">▼</div>
+                <div class="slot"></div>
+                <div class="slot-mask"><div class="slot-card" id="slotCard"></div></div>
+              </div>
+            </div>
+            <div class="port" id="receiptPort">
+              <div class="port-label"><span class="led amber" id="receiptLed"></span>RECEIPT <small data-i18n="p_receipt"></small></div>
+              <div class="printer">
+                <div class="slot thin"></div>
+                <div class="paper-mask"><div class="paper" id="paper"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cash dispenser -->
+        <div class="cash-port">
+          <div class="port-label center"><span class="led" id="cashLed"></span>CASH <small data-i18n="p_cash"></small></div>
+          <div class="cash-slot"><div class="cash-lip"></div></div>
+          <div class="cash-mask"><div class="bills" id="bills"></div></div>
+        </div>
+
+        <div class="atm-foot">
+          <span class="nfc">))) </span>
+          <span data-i18n="foot"></span>
+        </div>
+      </div>
+      <div class="atm-base"></div>
+    </section>
+  </main>
+
+  <footer class="credits" data-i18n="credits"></footer>
+
+  <!-- ===== New card modal ===== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-x" id="modalClose" aria-label="close">×</button>
+      <h3 data-i18n="modal_title"></h3>
+      <div class="modal-grid">
+        <div class="preview-wrap"><div id="cardPreview"></div></div>
+        <form id="cardForm" autocomplete="off" novalidate>
+          <label><span data-i18n="f_holder"></span>
+            <input name="holder" maxlength="26" required>
+          </label>
+          <label><span data-i18n="f_number"></span>
+            <input name="number" inputmode="numeric" maxlength="16" required>
+          </label>
+          <div class="row2">
+            <label><span data-i18n="f_pin"></span>
+              <input name="pin" type="password" inputmode="numeric" maxlength="4" required>
+            </label>
+            <label><span data-i18n="f_balance"></span>
+              <input name="balance" inputmode="numeric" maxlength="9" value="1000">
+            </label>
+          </div>
+          <div class="form-error" id="formError"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="modalCancel" data-i18n="f_cancel"></button>
+            <button type="submit" class="btn btn-gold" data-i18n="f_submit"></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
